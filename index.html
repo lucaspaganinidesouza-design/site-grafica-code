@@ -1199,9 +1199,20 @@
   var moreBtn=document.getElementById("prod-more-btn");
   function apply(keepLimit){
     if(!keepLimit)state.limit=PAGE;
+    // Visão geral ("Todos os produtos", sem segmento/categoria/busca): cada
+    // produto-base aparece uma vez só, mesmo existindo versões por segmento
+    // (ex.: Crachás em Escolas/Clínicas/Empresas). Com qualquer filtro ou
+    // busca ativos, mostra todas as versões daquele filtro, como antes.
+    var overview=state.seg==="todos"&&state.cat==="todas"&&!state.query;
+    var seenBases={};
     var total=0,visible=0;
     cards.forEach(function(c){
       var ok=(state.seg==="todos"||c.dataset.seg===state.seg)&&(state.cat==="todas"||c.dataset.cat===state.cat)&&(!state.query||score(state.query,cardName(c),cardMeta(c))>0);
+      if(ok&&overview){
+        var base=c.dataset.base||"";
+        if(base&&seenBases[base])ok=false;
+        else if(base)seenBases[base]=1;
+      }
       if(ok){total++;if(total<=state.limit){c.hidden=false;visible++;}else{c.hidden=true;}}
       else{c.hidden=true;}
     });
