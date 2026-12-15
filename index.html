@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3VE5E7MEFB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3VE5E7MEFB');
+</script>
 <title>Gráfica CODE — Imprimindo suas ideias.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1492,6 +1500,58 @@
 </script>
 <script>
 (function(){var h=document.querySelector('header');if(!h)return;var f=function(){h.classList.toggle('scrolled',window.scrollY>4)};window.addEventListener('scroll',f,{passive:true});f();})();
+</script>
+<script>
+/* Eventos GA4: WhatsApp, carrinho e pedido */
+(function(){
+  function track(name, params){
+    if(typeof window.gtag === 'function'){ window.gtag('event', name, params || {}); }
+  }
+  function productOf(el){
+    var card = el.closest ? el.closest('.prod-card') : null;
+    if(!card) return null;
+    var h = card.querySelector('h3');
+    var badge = card.querySelector('.prod-badge');
+    return {
+      item_name: h ? h.textContent.trim() : '',
+      item_category: badge ? badge.textContent.trim() : '',
+      item_id: card.getAttribute('data-base') || ''
+    };
+  }
+  document.addEventListener('click', function(event){
+    var t = event.target;
+    if(!t.closest) return;
+
+    var submit = t.closest('#cart-submit');
+    if(submit){
+      var count = 0, names = [];
+      try{
+        var items = JSON.parse(localStorage.getItem('code-cart-v1') || '[]');
+        if(Array.isArray(items)){
+          items.forEach(function(i){ count += (+i.qty || 1); if(i.name) names.push(i.name); });
+        }
+      }catch(e){}
+      track('generate_lead', { method: 'whatsapp_carrinho', items_count: count, items: names.join(', ') });
+      track('whatsapp_click', { source: 'carrinho', items_count: count });
+      return;
+    }
+
+    var add = t.closest('.prod-add');
+    if(add){
+      var p = productOf(add) || {};
+      track('add_to_cart', { currency: 'BRL', items: [p], item_name: p.item_name || '' });
+      return;
+    }
+
+    var wa = t.closest('a[href*="wa.me"]');
+    if(wa){
+      var prod = productOf(wa);
+      var params = { source: wa.className || 'link', link_url: wa.href };
+      if(prod && prod.item_name){ params.item_name = prod.item_name; params.item_category = prod.item_category; }
+      track('whatsapp_click', params);
+    }
+  }, true);
+})();
 </script>
 </body>
 </html>
