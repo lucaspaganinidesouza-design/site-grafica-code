@@ -1240,7 +1240,7 @@
     count.textContent="Mostrando "+visible+" de "+total+" produtos"+(state.query?' para "'+state.queryRaw+'"':"");
     var rest=total-visible;
     moreWrap.hidden=rest<=0;
-    if(rest>0)moreBtn.textContent="Ver mais produtos ("+rest+")";
+    if(rest>0)moreBtn.textContent="Ver mais produtos";
     if(!n&&state.query){empty.innerHTML='Não encontramos nada para "'+state.queryRaw.replace(/</g,"&lt;")+'". Tente outro termo ou <a href="https://wa.me/5549920006911" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">nos chama no Whats</a> que a gente ajuda.';}
     else{empty.textContent="Nenhum produto nesta combinação. Troque o segmento ou a categoria para ver mais opções.";}
     empty.style.display=n?"none":"block";
