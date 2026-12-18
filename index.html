@@ -1851,5 +1851,137 @@
   show(0);start();
 })();
 </script>
-<script>(function(){var els=document.querySelectorAll('.prod-media');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('loaded')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('loaded');io.unobserve(en.target);}})},{rootMargin:'500px'});els.forEach(function(e){io.observe(e)});})();</script></body>
+<script>(function(){var els=document.querySelectorAll('.prod-media');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('loaded')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('loaded');io.unobserve(en.target);}})},{rootMargin:'500px'});els.forEach(function(e){io.observe(e)});})();</script><!-- ===== Chat Jhow o Lendário ===== -->
+<style>
+  .jhow-chat-btn{position:fixed;left:24px;bottom:24px;z-index:90;display:flex;align-items:center;gap:10px;background:#0b0b0f;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:10px 18px 10px 10px;font:600 15px/1 inherit;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.35);transition:transform .15s}
+  .jhow-chat-btn:hover{transform:translateY(-2px)}
+  .jhow-avatar{width:40px;height:40px;border-radius:50%;flex:none;position:relative;background:#f5f6f8}
+  .jhow-avatar img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
+  .jhow-avatar::after{content:"";position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:#25D366;border:2px solid #0b0b0f}
+  .jhow-chat-btn small{display:block;font-weight:500;font-size:11.5px;color:#b9bec9;margin-top:3px;text-align:left}
+  .jhow-chat{position:fixed;left:24px;bottom:96px;z-index:91;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 130px));background:#fff;border-radius:22px;overflow:hidden;display:none;flex-direction:column;box-shadow:0 24px 64px rgba(0,0,0,.4);border:1px solid #e5e7eb;font-family:inherit}
+  .jhow-chat.open{display:flex}
+  .jhow-head{background:#0b0b0f;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+  .jhow-head .jhow-avatar{width:44px;height:44px}
+  .jhow-head b{font-size:16px;display:block}
+  .jhow-head span{font-size:12.5px;color:#b9bec9}
+  .jhow-close{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:4px}
+  .jhow-msgs{flex:1;overflow-y:auto;padding:16px;background:#f6f7f9;display:flex;flex-direction:column;gap:10px}
+  .jhow-msg{max-width:85%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.45;white-space:pre-line}
+  .jhow-msg.bot{background:#fff;color:#171a21;border:1px solid #e5e7eb;border-bottom-left-radius:4px;align-self:flex-start}
+  .jhow-msg.me{background:#1b3ee1;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+  .jhow-msg a{color:#0a7d3b;font-weight:700}
+  .jhow-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px;background:#f6f7f9}
+  .jhow-chip{border:1.5px solid #1b3ee1;color:#1b3ee1;background:#fff;border-radius:999px;padding:8px 13px;font:600 13px inherit;cursor:pointer;min-height:38px}
+  .jhow-chip:hover{background:#eef1ff}
+  .jhow-typing{align-self:flex-start;background:#fff;border:1px solid #e5e7eb;border-radius:16px;border-bottom-left-radius:4px;padding:13px 16px;display:none;gap:5px}
+  .jhow-typing i{width:7px;height:7px;border-radius:50%;background:#9aa1af;animation:jhowb 1s infinite}
+  .jhow-typing i:nth-child(2){animation-delay:.15s}.jhow-typing i:nth-child(3){animation-delay:.3s}
+  @keyframes jhowb{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
+  .jhow-form{display:flex;gap:8px;padding:12px;border-top:1px solid #e5e7eb;background:#fff}
+  .jhow-form input{flex:1;border:1.5px solid #d8dce3;border-radius:999px;padding:12px 16px;font:400 15px inherit;outline:none;min-width:0}
+  .jhow-form input:focus{border-color:#1b3ee1}
+  .jhow-send{background:#0b0b0f;color:#fff;border:0;border-radius:50%;width:48px;height:48px;flex:none;font-size:19px;cursor:pointer}
+  .jhow-wa{display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#fff;font-weight:700;font-size:15px;text-decoration:none;padding:14px;min-height:52px}
+  @media(max-width:640px){
+    .jhow-chat-btn{left:16px;bottom:16px;padding:8px 15px 8px 8px;font-size:14px}
+    .jhow-avatar{width:36px;height:36px}
+    .jhow-chat{left:12px;right:12px;width:auto;bottom:84px;height:min(600px,calc(100dvh - 110px))}
+  }
+</style>
+<button class="jhow-chat-btn" id="jhow-open" aria-label="Falar com o Jhow, IA da CODE">
+  <span class="jhow-avatar"><img src="data:image/webp;base64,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" alt="Jhow o Lendário"></span>
+  <span>Falar com o Jhow<small>IA da CODE · responde na hora</small></span>
+</button>
+<section class="jhow-chat" id="jhow-chat" aria-label="Chat com o Jhow o Lendário">
+  <div class="jhow-head">
+    <span class="jhow-avatar"><img src="data:image/webp;base64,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" alt="Jhow o Lendário"></span>
+    <div><b>Jhow o Lendário</b><span>IA da CODE Gráfica · Chapecó e região</span></div>
+    <button class="jhow-close" id="jhow-close" aria-label="Fechar chat">×</button>
+  </div>
+  <div class="jhow-msgs" id="jhow-msgs"></div>
+  <div class="jhow-typing" id="jhow-typing"><i></i><i></i><i></i></div>
+  <div class="jhow-chips" id="jhow-chips"></div>
+  <form class="jhow-form" id="jhow-form">
+    <input id="jhow-input" type="text" placeholder="Pergunta aí: produto, prazo, como pedir…" autocomplete="off">
+    <button class="jhow-send" type="submit" aria-label="Enviar">➤</button>
+  </form>
+  <a class="jhow-wa" id="jhow-wa" href="https://wa.me/5549920006911?text=Ol%C3%A1!%20Vim%20do%20site%20da%20CODE%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Fechar pedido no WhatsApp</a>
+</section>
+<script>
+(function(){
+  var WA='https://wa.me/5549920006911?text=';
+  var msgs=document.getElementById('jhow-msgs'), chips=document.getElementById('jhow-chips'),
+      chat=document.getElementById('jhow-chat'), input=document.getElementById('jhow-input'),
+      typing=document.getElementById('jhow-typing'), waBtn=document.getElementById('jhow-wa');
+  var lastTopic='';
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function add(text,who){
+    var d=document.createElement('div');d.className='jhow-msg '+who;d.textContent=text;
+    msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
+  }
+  function setChips(list){
+    chips.innerHTML='';
+    list.forEach(function(c){
+      var b=document.createElement('button');b.type='button';b.className='jhow-chip';b.textContent=c;
+      b.onclick=function(){ask(c);};chips.appendChild(b);
+    });
+  }
+  var RULES=[
+    [/apostila|encadern/, 'Apostila a gente imprime e encaderna aqui em Chapecó — espiral, wire-o ou lombada quadrada, do PDF que você mandar. Quer que eu já deixe o pedido pronto no WhatsApp? É só me dizer quantidade e número de páginas.', 'apostilas'],
+    [/cracha|credencial|carteirinha/, 'Crachá e credencial fazemos em PVC com cordão personalizado, pra escola, clínica e evento. Me passa a quantidade que eu monto o pedido pra você fechar no WhatsApp.', 'crachás'],
+    [/cartao/, 'Cartão de visita e cartão de agendamento a gente faz com a identidade da sua marca, papel e acabamento a escolher. Quer orçamento? Me diz a quantidade (100, 500, 1000…).', 'cartões de visita'],
+    [/adesivo|etiqueta|rotulo|lacre/, 'Adesivo e etiqueta personalizados a gente faz no tamanho e formato que você precisar, inclusive à prova d’água. Pra que vai ser: embalagem, lacre, identificação?', 'adesivos'],
+    [/agenda|caderno/, 'Agenda e caderno personalizados com a marca da sua escola ou empresa — ótimo pra volta às aulas e fim de ano. Quantas unidades você está pensando?', 'agendas e cadernos'],
+    [/folder|flyer|panfleto/, 'Folder, flyer e panfleto a gente imprime com dobra ou sem, frente e verso. Se já tem a arte, é só mandar; se não tem, a gente monta pra você.', 'folders e flyers'],
+    [/banner|cartaz/, 'Banner e cartaz em papel, nos tamanhos que você precisar pra campanha, evento ou vitrine. Me passa o tamanho e a quantidade que eu preparo o orçamento.', 'banners e cartazes'],
+    [/pasta/, 'Pasta personalizada pra aluno, paciente ou proposta comercial — com bolso e a identidade da sua marca. Quantas você precisa?', 'pastas'],
+    [/volta as aulas|escola|aluno/, 'Pra escola a gente monta o kit completo num pedido só: caderno, agenda, apostila, pasta, crachá e papelaria da secretaria — tudo com a identidade da escola. Quem fecha agora foge da fila de janeiro. Quer montar o kit da sua escola?', 'kit volta às aulas'],
+    [/clinica|saude|receituario|medico|odonto/, 'Pra clínica fazemos receituário, pasta de exame, cartão de agendamento, bloco e papelaria completa com a sua marca. O que você está precisando repor?', 'papelaria para clínicas'],
+    [/preco|valor|quanto custa|orcamento/, 'O valor depende de quantidade, tamanho e acabamento — por isso o orçamento é rapidinho no WhatsApp, sem compromisso. Me diz o produto e a quantidade que eu já deixo a mensagem pronta pra você.', 'orçamento'],
+    [/prazo|demora|quando fica|urgente/, 'O prazo a gente confirma no orçamento, conforme o produto e a quantidade — e já combinamos a data de entrega. Se é urgente, me conta o que é que eu priorizo a conversa no WhatsApp.', 'prazo'],
+    [/entrega|entregam|regiao|cidade/, 'Entregamos os materiais no local, com datas de entrega a combinar — consulte a disponibilidade pra sua cidade. Atendemos Chapecó e região.', 'entrega'],
+    [/horario|aberto|funciona|endereco|onde fica|loja/, 'Atendemos de segunda a sexta, 08h às 12h e 13h30 às 17h30. O pedido é online e a entrega é combinada em Chapecó e região — sem precisar sair da sua empresa.', 'horário'],
+    [/arte|arquivo|pdf|design|logo/, 'Pode mandar sua arte em PDF que a gente confere antes de imprimir. Não tem arte? A gente monta com a identidade da sua marca. Quer enviar pelo WhatsApp?', 'arte'],
+    [/como (peco|pedir|compro|funciona)|pedido|carrinho/, 'É simples: você escolhe os produtos aqui no site, monta no carrinho sem cadastro e envia pelo WhatsApp — ou me fala aqui o que precisa que eu deixo tudo pronto pra fechar lá.', 'pedido'],
+    [/brinde|vira.?mate|copo/, 'Brinde personalizado a gente não faz — mas adesivo, etiqueta e todo o material gráfico da sua marca é com a gente. Quer que eu te mostre as opções?', 'adesivos'],
+    [/^(oi|ola|opa|bom dia|boa tarde|boa noite)\b/, 'Opa! Eu sou o Jhow, a IA da CODE. Me conta: o que você precisa imprimir hoje?', '']
+  ];
+  function reply(q){
+    var n=norm(q);
+    for(var i=0;i<RULES.length;i++){
+      if(RULES[i][0].test(n)){
+        if(RULES[i][2]){lastTopic=RULES[i][2];
+          waBtn.href=WA+encodeURIComponent('Olá! Vim do site da CODE e quero um orçamento de '+lastTopic+'.');}
+        return RULES[i][1];
+      }
+    }
+    return 'Boa pergunta! Isso eu confirmo rapidinho com a equipe no WhatsApp pra não te passar nada errado. Toca no botão verde aqui embaixo que a mensagem já vai pronta — ou me pergunta de um produto: apostila, crachá, cartão, adesivo, agenda…';
+  }
+  function ask(q){
+    if(!q.trim())return;
+    add(q,'me');input.value='';chips.innerHTML='';
+    typing.style.display='flex';msgs.scrollTop=msgs.scrollHeight;
+    setTimeout(function(){
+      typing.style.display='none';
+      add(reply(q),'bot');
+      setChips(['Quero um orçamento','Qual o prazo?','Vocês entregam na região?']);
+    },700+Math.random()*500);
+  }
+  var greeted=false;
+  document.getElementById('jhow-open').onclick=function(){
+    chat.classList.toggle('open');
+    if(chat.classList.contains('open')&&!greeted){
+      greeted=true;
+      add('Opa! Eu sou o Jhow o Lendário, a IA da CODE Gráfica. 👊\nMe conta o que você precisa imprimir — produto, prazo, como pedir — que eu te ajudo na hora e já deixo o pedido pronto pro WhatsApp.','bot');
+      setChips(['Kit volta às aulas 2027','Quero um orçamento','Vocês entregam na região?','Qual o prazo?']);
+    }
+    if(chat.classList.contains('open'))input.focus();
+  };
+  document.getElementById('jhow-close').onclick=function(){chat.classList.remove('open');};
+  document.getElementById('jhow-form').onsubmit=function(e){e.preventDefault();ask(input.value);};
+})();
+</script>
+<!-- ===== /Chat Jhow ===== -->
+</body>
 </html>
